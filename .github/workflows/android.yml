@@ -6,10 +6,18 @@ on:
     branches: [ "main" ]
 
 jobs:
+  test-runner-smoke:
+      runs-on: [self-hosted]
+      steps:
+        - name: Write smoke test file
+          shell: powershell
+          run: |
+            $path = "$env:GITHUB_WORKSPACE\smoke-test.txt"
+            "Runner OK at $(Get-Date)" | Out-File -FilePath $path
+            Write-Host "Written to: $path"
+            
   build:
-
     runs-on: ubuntu-latest
-
     steps:
     - uses: actions/checkout@v4
     - name: set up JDK 21
@@ -24,12 +32,4 @@ jobs:
     - name: Build with Gradle
       run: ./gradlew build
       
-  test-runner-smoke:
-      runs-on: [self-hosted, testrunner-betjentsalg]
-      steps:
-        - name: Write smoke test file
-          shell: powershell
-          run: |
-            $path = "$env:GITHUB_WORKSPACE\smoke-test.txt"
-            "Runner OK at $(Get-Date)" | Out-File -FilePath $path
-            Write-Host "Written to: $path"
+
