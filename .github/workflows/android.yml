@@ -1,5 +1,4 @@
 name: Android CI
-
 on:
   push:
     branches: [ "main" ]
@@ -24,3 +23,13 @@ jobs:
       run: chmod +x gradlew
     - name: Build with Gradle
       run: ./gradlew build
+      
+  test-runner-smoke:
+      runs-on: [self-hosted, betjentsalg-testrunner]
+      steps:
+        - name: Write smoke test file
+          shell: powershell
+          run: |
+            $path = "$env:GITHUB_WORKSPACE\smoke-test.txt"
+            "Runner OK at $(Get-Date)" | Out-File -FilePath $path
+            Write-Host "Written to: $path"
